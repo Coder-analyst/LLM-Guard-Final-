@@ -26,6 +26,20 @@ This chatbot implements a robust security layer using **LLM Guard** to protect a
 
 ---
 
+## 🏗️ Architecture
+
+The application follows a streamlined security-first pipeline to ensure safe interactions:
+
+1.  **User Interface (Streamlit)**: The user interacts with the chat interface.
+2.  **Input Guardrails (LLM Guard)**: Before the prompt reaches the LLM, it passes through multiple security scanners (Prompt Injection, PII, Toxicity, etc.).
+    *   *If blocked*: The request is halted, and a security alert is shown.
+    *   *If passed*: The sanitized prompt is sent to the LLM.
+3.  **LLM Inference (Ollama)**: Local inference is performed using the TinyLlama model (or any other configured model).
+4.  **Output Guardrails (LLM Guard)**: The model's response is scanned for toxicity and sensitive data leakage.
+5.  **Response Delivery**: Safe responses are displayed to the user; unsafe responses are blocked.
+
+---
+
 ## 📋 Prerequisites
 
 Before running the chatbot, ensure you have:
@@ -57,8 +71,8 @@ ollama list
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Coder-analyst/Flask-Ollama-.git
-cd Flask-Ollama-
+git clone https://github.com/Coder-analyst/LLM-Guard-Final-.git
+cd LLM-Guard-Final-
 ```
 
 ### 2. Create Virtual Environment (Recommended)

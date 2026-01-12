@@ -50,7 +50,7 @@ import re
 
 # OLLAMA_MODEL: The LLM model to use for generating responses
 # 'tinyllama' is a small, fast model good for testing
-OLLAMA_MODEL = 'tinyllama'
+OLLAMA_MODEL = 'secure-chat-model'
 
 # OLLAMA_HOST: The URL where Ollama server is running
 # Default is localhost:11434 (local machine)
